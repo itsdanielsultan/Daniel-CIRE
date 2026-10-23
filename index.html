@@ -3100,6 +3100,8 @@ document.addEventListener("keydown",function(e){
   if(k==="Escape"){ e.preventDefault(); if(sheetOpen()) closeSheet(); else goBack(); return; }
   if((k==="h"||k==="H") && view!=="glossary"){ e.preventDefault(); stopTimer(); renderHome(); toTop(); return; }
   if(k==="Enter"||k===" "){
+    // Let focused answers keep their native Enter and Space activation.
+    if(e.target instanceof Element && e.target.closest("button.opt")) return;
     if(view==="cardrun"){ e.preventDefault(); flipCard(); return; }
     if(view==="speedrun" && document.getElementById("ready")){ e.preventDefault(); openAnswers(); return; }
     const n=view==="chapend"
